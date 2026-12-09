@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bruce Luxury Rent Car</title>
+    <!-- Bootstrap 4.2.1 CSS, taken from the official Bootstrap CDN: getbootstrap.com -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css"
+      integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        color: #f2efe9;
+        background: #0b0b0d;
+      }
+
+      a,
+      a:hover {
+        text-decoration: none;
+      }
+
+      .wrap {
+        max-width: 1100px;
+      }
+
+      .gold {
+        color: #c9a45c;
+      }
+
+      .muted {
+        color: #8d8a85;
+      }
+
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      .nav-bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(11, 11, 13, 0.85);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #1f1f24;
+      }
+
+      .brand {
+        color: #f2efe9;
+        line-height: 1.1;
+      }
+
+      .brand-name {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      .brand-sub {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 4px;
+        color: #c9a45c;
+      }
+
+      .nav-link-gold {
+        color: #b9b5ae;
+        font-size: 14px;
+        margin-left: 24px;
+        transition: color 0.2s;
+      }
+
+      .nav-link-gold:hover {
+        color: #c9a45c;
+      }
+
+      .hero {
+        padding: 110px 0 90px;
+        background:
+          radial-gradient(circle at 80% 20%, rgba(201, 164, 92, 0.18) 0%, transparent 45%),
+          radial-gradient(circle at 10% 90%, rgba(201, 164, 92, 0.08) 0%, transparent 40%),
+          #0b0b0d;
+        border-bottom: 1px solid #1f1f24;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 5px;
+        color: #c9a45c;
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .hero-title em {
+        color: #c9a45c;
+      }
+
+      .btn-gold,
+      .btn-ghost {
+        display: inline-block;
+        height: 52px;
+        line-height: 48px;
+        padding: 0 28px;
+        border-radius: 12px;
+        border: 1.5px solid #c9a45c;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 1px;
+        transition: background-size 0.35s ease, color 0.35s ease, transform 0.15s, box-shadow 0.2s;
+        cursor: pointer;
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #c9a45c, #e0c080);
+        color: #111111;
+      }
+
+      .btn-gold:hover {
+        color: #111111;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(201, 164, 92, 0.35);
+      }
+
+      .btn-ghost {
+        color: #c9a45c;
+        background: linear-gradient(#c9a45c, #c9a45c) no-repeat left / 0% 100%;
+      }
+
+      .btn-ghost:hover,
+      .btn-ghost:focus {
+        background-size: 100% 100%;
+        color: #111111;
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      .stats {
+        display: flex;
+        gap: 48px;
+        margin-top: 56px;
+      }
+
+      .stat-value {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        color: #c9a45c;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: #8d8a85;
+        text-transform: uppercase;
+      }
+
+      .section {
+        padding: 90px 0 30px;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.6rem;
+        font-weight: 700;
+      }
+
+      .fleet {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .car-card {
+        background: #141417;
+        border: 1px solid #1f1f24;
+        border-radius: 18px;
+        overflow: hidden;
+        transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .car-card:hover {
+        transform: translateY(-6px);
+        border-color: #c9a45c;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      }
+
+      .car-visual {
+        height: 170px;
+        display: flex;
+        align-items: flex-start;
+        padding: 18px;
+        position: relative;
+      }
+
+
+.car-img {
+  position: absolute;
+  inset: 0;              
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     
+  transition: transform 0.4s ease;
+}
+
+
+.car-card:hover .car-img {
+  transform: scale(1.06);
+}
+
+
+.car-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+
+.car-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 55%);
+  z-index: 1;
+}
+
+
+.car-visual > :not(.car-img) {
+  z-index: 2;
+}
+     
+
+      .car-model {
+        position: relative;
+        z-index: 1;
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      .car-class {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background: rgba(0, 0, 0, 0.45);
+        color: #e0c080;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .car-body {
+        padding: 18px;
+      }
+
+      .car-meta {
+        font-size: 13px;
+        color: #8d8a85;
+      }
+
+      .car-price {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        color: #c9a45c;
+      }
+
+      .car-pick {
+        font-size: 13px;
+        font-weight: 600;
+        color: #c9a45c;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+      }
+
+      .car-pick:hover {
+        color: #e0c080;
+        border-color: #e0c080;
+      }
+
+      .panel {
+        background: #141417;
+        border: 1px solid #1f1f24;
+        border-top: 2px solid #c9a45c;
+        border-radius: 18px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .label {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #8d8a85;
+        margin-bottom: 8px;
+      }
+
+      .field {
+        height: 50px;
+        background: #0b0b0d;
+        border: 1.5px solid #26262b;
+        border-radius: 12px;
+        color: #f2efe9;
+      }
+
+      .field:focus {
+        background: #0b0b0d;
+        border-color: #c9a45c;
+        color: #f2efe9;
+        box-shadow: 0 0 0 4px rgba(201, 164, 92, 0.15);
+      }
+
+      .field::placeholder {
+        color: #55534f;
+      }
+
+      .choice {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .choice input,
+      .extra input {
+        display: none;
+      }
+
+      .choice span,
+      .extra span {
+        display: block;
+        padding: 12px 14px;
+        border: 1.5px solid #26262b;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+      }
+
+      .choice span small,
+      .extra span small {
+        display: block;
+        color: #8d8a85;
+      }
+
+      .choice span:hover,
+      .extra span:hover {
+        border-color: #6b5a36;
+      }
+
+      .choice input:checked + span,
+      .extra input:checked + span {
+        border-color: #c9a45c;
+        background: rgba(201, 164, 92, 0.08);
+        color: #e0c080;
+      }
+
+      .extras {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .notice {
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-weight: 500;
+      }
+
+      .notice-ok {
+        background: rgba(111, 191, 139, 0.12);
+        color: #8fd6a6;
+        border: 1px solid rgba(111, 191, 139, 0.3);
+      }
+
+      .notice-bad {
+        background: rgba(229, 72, 77, 0.12);
+        color: #ff8f8f;
+        border: 1px solid rgba(229, 72, 77, 0.3);
+      }
+
+      .booking {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0f0f12;
+        border: 1px solid #1f1f24;
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        transition: border-color 0.2s;
+      }
+
+      .booking:hover {
+        border-color: #3a3324;
+      }
+
+      .booking-total {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: #c9a45c;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #3a3324;
+        color: #c9a45c;
+        margin-left: 6px;
+      }
+
+      .btn-del {
+        background: transparent;
+        color: #ff8f8f;
+        border: 1px solid #5a2a2a;
+        border-radius: 999px;
+        font-size: 13px;
+        padding: 6px 14px;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .btn-del:hover {
+        background: #e5484d;
+        border-color: #e5484d;
+        color: #ffffff;
+      }
+
+      .empty {
+        border: 1.5px dashed #26262b;
+        border-radius: 14px;
+        padding: 40px 16px;
+        text-align: center;
+        color: #8d8a85;
+      }
+
+      .seal {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 50px 0 40px;
+        color: #8d8a85;
+        font-size: 12px;
+        letter-spacing: 2px;
+        border-top: 1px solid #1f1f24;
+        margin-top: 80px;
+      }
+
+      .seal-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid #c9a45c;
+        color: #c9a45c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 12px;
+        transition: transform 0.5s ease;
+      }
+
+      .seal:hover .seal-mark {
+        transform: rotate(360deg);
+      }
+
+      @media (max-width: 900px) {
+        .fleet {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero {
+          padding: 70px 0 60px;
+        }
+
+        .hero-title {
+          font-size: 2.6rem;
+        }
+
+        .stats {
+          gap: 24px;
+        }
+
+        .fleet,
+        .choice,
+        .extras {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-link-gold {
+          display: none;
+        }
+
+        .booking {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .booking-right {
+          margin-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav-bar">
+      <div class="container wrap d-flex justify-content-between align-items-center py-3">
+        <a href="/" class="brand">
+          <span class="brand-name">BRUCE</span>
+          <span class="brand-sub">LUXURY RENT CAR</span>
+        </a>
+        <div>
+          <a href="#fleet" class="nav-link-gold">Avtopark</a>
+          <a href="#book" class="nav-link-gold">Band qilish</a>
+          <a href="#bookings" class="nav-link-gold">Buyurtmalar</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container wrap">
+        <p class="eyebrow mb-3">PREMIUM &middot; 24/7 &middot; FULL INSURANCE</p>
+        <h1 class="hero-title mb-4">Orzuingizdagi mashinani<br /><em>bugun</em> boshqaring.</h1>
+        <p class="muted mb-5" style="max-width: 520px">
+          Bruce Luxury Rent Car: tanlangan premium avtomobillar, shaxsiy haydovchi va to`liq sug`urta bir joyda.
+        </p>
+        <a href="#book" class="btn-gold mr-2">Band qilish</a>
+        <a href="#fleet" class="btn-ghost">Avtoparkni ko`rish</a>
+
+        <div class="stats">
+          <div><span class="stat-value"><%= fleet.length %></span><span class="stat-label">Avtomobil</span></div>
+          <div><span class="stat-value"><%= bookings.length %></span><span class="stat-label">Buyurtma</span></div>
+          <div><span class="stat-value">$<%= revenue %></span><span class="stat-label">Jami summa</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container wrap">
+      <section id="fleet" class="section">
+        <p class="eyebrow mb-2">AVTOPARK</p>
+        <h2 class="section-title mb-5">Tanlangan avtomobillar</h2>
+        <div class="fleet">
+          <% fleet.forEach(function (car) { %>
+          <article class="car-card">
+            <div class="car-visual" style="background: linear-gradient(135deg, <%= car.colorA %>, <%= car.colorB %>)">
+              <span class="car-class"><%= car.category %></span>
+              <img class="car-img" src="/images/<%= car.image %>" alt="<%= car.category %> illustration" />
+              <span class="car-model"><%= car.model %></span>
+            </div>
+            <div class="car-body">
+              <div class="d-flex justify-content-between align-items-end">
+                <div>
+                  <div class="font-weight-bold"><%= car.brand %></div>
+                  <div class="car-meta"><%= car.seats %> o`rin &middot; <%= car.engine %></div>
+                </div>
+                <div class="text-right">
+                  <span class="car-price">$<%= car.price %></span>
+                  <div class="car-meta">/ kun</div>
+                </div>
+              </div>
+              <div class="mt-3">
+                <a href="/?car=<%= car.id %>#book" class="car-pick">Shu mashinani tanlash &rarr;</a>
+              </div>
+            </div>
+          </article>
+          <% }) %>
+        </div>
+      </section>
+
+      <section id="book" class="section">
+        <p class="eyebrow mb-2">BAND QILISH</p>
+        <h2 class="section-title mb-4">Ariza qoldiring</h2>
+
+        <% if (message && !messageOk) { %>
+        <p class="notice notice-bad mb-4"><%= message %></p>
+        <% } %>
+
+        <div class="panel p-4">
+          <form action="/book" method="POST">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label class="label" for="fullName">Ism familiya</label>
+                <input id="fullName" name="fullName" class="form-control field" placeholder="Ismingiz" autocomplete="off" autofocus required />
+              </div>
+              <div class="form-group col-md-6">
+                <label class="label" for="phone">Telefon</label>
+                <input id="phone" name="phone" type="tel" class="form-control field" placeholder="010-1234-5678" autocomplete="off" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="label">Avtomobil</span>
+              <div class="choice">
+                <% fleet.forEach(function (car) { %>
+                <label class="mb-0">
+                  <input type="radio" name="car" value="<%= car.id %>" <%= car.id === selectedCar ? "checked" : "" %> required />
+                  <span><%= car.brand %> <%= car.model %><small>$<%= car.price %> / kun</small></span>
+                </label>
+                <% }) %>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label class="label" for="pickupDate">Olish sanasi</label>
+                <input id="pickupDate" name="pickupDate" type="date" class="form-control field" required />
+              </div>
+              <div class="form-group col-md-6">
+                <label class="label" for="days">Necha kun</label>
+                <input id="days" name="days" type="number" min="1" max="30" value="1" class="form-control field" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="label">Qo`shimcha xizmatlar</span>
+              <div class="extras">
+                <label class="extra mb-0">
+                  <input type="checkbox" name="driver" />
+                  <span>Shaxsiy haydovchi<small>+$<%= extras.driver %> / kun</small></span>
+                </label>
+                <label class="extra mb-0">
+                  <input type="checkbox" name="insurance" />
+                  <span>To`liq sug`urta<small>+$<%= extras.insurance %> / kun</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="d-flex mt-4">
+              <button type="submit" class="btn-gold border-0 mr-2 flex-fill">ARIZA YUBORISH</button>
+              <button type="reset" class="btn-ghost">Tozalash</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="bookings" class="section">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <div>
+            <p class="eyebrow mb-2">BUYURTMALAR</p>
+            <h2 class="section-title mb-0">Faol buyurtmalar</h2>
+          </div>
+          <% if (isAdmin && bookings.length > 0) { %>
+          <form action="/reset" method="POST" onsubmit="return confirm('Hamma buyurtmalar o`chirilsinmi?')">
+            <button type="submit" class="btn-del">Hammasini o`chirish</button>
+          </form>
+          <% } %>
+        </div>
+
+        <% if (message && messageOk) { %>
+        <p class="notice notice-ok mb-4"><%= message %></p>
+        <% } %>
+
+        <% if (bookings.length === 0) { %>
+        <div class="empty">Hozircha buyurtma yo`q. Birinchi arizani yuqorida qoldiring.</div>
+        <% } else { %>
+        <% bookings.forEach(function (b) { %>
+        <div class="booking">
+          <div>
+            <div>
+              <strong><%= b.fullName %></strong>
+              <span class="muted small ml-2"><%= b.phone %></span>
+            </div>
+            <div class="small mt-1">
+              <span class="gold"><%= b.carName %></span>
+              <span class="muted"> &middot; <%= b.pickupDate %> &middot; <%= b.days %> kun</span>
+              <% if (b.driver) { %><span class="tag">Haydovchi</span><% } %>
+              <% if (b.insurance) { %><span class="tag">Sug`urta</span><% } %>
+            </div>
+          </div>
+          <div class="d-flex align-items-center booking-right">
+            <span class="booking-total mr-3">$<%= b.total %></span>
+            <% if (isAdmin) { %>
+            <form action="/delete" method="POST" class="mb-0">
+              <input type="hidden" name="id" value="<%= b._id %>" />
+              <button type="submit" class="btn-del">O`chirish</button>
+            </form>
+            <% } %>
+          </div>
+        </div>
+        <% }) %>
+        <% } %>
+      </section>
+    </main>
+
+    <footer class="seal">
+      <span class="seal-mark">KS</span>
+      <span>BRUCE LUXURY RENT CAR &middot; KHOSHIMOV SHUKHRATBEK &middot; 2026</span>
+    </footer>
+  </body>
+</html>

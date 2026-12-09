@@ -1,0 +1,21 @@
+{
+  "name": "bruce-drive",
+  "version": "1.0.0",
+  "description": "Luxury car rental web app: browse the fleet, book with extras and get the total price calculated on the server.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "author": "Khoshimov Shukhratbek",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mongodb": "^3.2.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
