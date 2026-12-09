@@ -33,15 +33,15 @@
         text-decoration: none;
       }
 
-      .wrap {
+      .page-width {
         max-width: 1100px;
       }
 
-      .gold {
+      .text-gold {
         color: #c9a45c;
       }
 
-      .muted {
+      .text-soft {
         color: #8d8a85;
       }
 
@@ -78,14 +78,14 @@
         color: #c9a45c;
       }
 
-      .nav-link-gold {
+      .menu-link {
         color: #b9b5ae;
         font-size: 14px;
         margin-left: 24px;
         transition: color 0.2s;
       }
 
-      .nav-link-gold:hover {
+      .menu-link:hover {
         color: #c9a45c;
       }
 
@@ -98,7 +98,7 @@
         border-bottom: 1px solid #1f1f24;
       }
 
-      .eyebrow {
+      .section-label {
         font-size: 12px;
         letter-spacing: 5px;
         color: #c9a45c;
@@ -115,8 +115,8 @@
         color: #c9a45c;
       }
 
-      .btn-gold,
-      .btn-ghost {
+      .btn-main,
+      .btn-outline {
         display: inline-block;
         height: 52px;
         line-height: 48px;
@@ -130,31 +130,31 @@
         cursor: pointer;
       }
 
-      .btn-gold {
+      .btn-main {
         background: linear-gradient(135deg, #c9a45c, #e0c080);
         color: #111111;
       }
 
-      .btn-gold:hover {
+      .btn-main:hover {
         color: #111111;
         transform: translateY(-2px);
         box-shadow: 0 12px 28px rgba(201, 164, 92, 0.35);
       }
 
-      .btn-ghost {
+      .btn-outline {
         color: #c9a45c;
         background: linear-gradient(#c9a45c, #c9a45c) no-repeat left / 0% 100%;
       }
 
-      .btn-ghost:hover,
-      .btn-ghost:focus {
+      .btn-outline:hover,
+      .btn-outline:focus {
         background-size: 100% 100%;
         color: #111111;
         transform: translateY(-2px);
         outline: none;
       }
 
-      .stats {
+      .hero-stats {
         display: flex;
         gap: 48px;
         margin-top: 56px;
@@ -204,7 +204,7 @@
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       }
 
-      .car-visual {
+      .car-photo {
         height: 170px;
         display: flex;
         align-items: flex-start;
@@ -228,13 +228,13 @@
 }
 
 
-.car-visual {
+.car-photo {
   position: relative;
   overflow: hidden;
 }
 
 
-.car-visual::after {
+.car-photo::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -243,7 +243,7 @@
 }
 
 
-.car-visual > :not(.car-img) {
+.car-photo > :not(.car-img) {
   z-index: 2;
 }
      
@@ -258,7 +258,7 @@
         text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
       }
 
-      .car-class {
+      .car-category {
         position: absolute;
         top: 14px;
         right: 14px;
@@ -286,7 +286,7 @@
         color: #c9a45c;
       }
 
-      .car-pick {
+      .car-select-link {
         font-size: 13px;
         font-weight: 600;
         color: #c9a45c;
@@ -294,12 +294,12 @@
         transition: border-color 0.2s;
       }
 
-      .car-pick:hover {
+      .car-select-link:hover {
         color: #e0c080;
         border-color: #e0c080;
       }
 
-      .panel {
+      .form-card {
         background: #141417;
         border: 1px solid #1f1f24;
         border-top: 2px solid #c9a45c;
@@ -307,7 +307,7 @@
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       }
 
-      .label {
+      .field-label {
         display: block;
         font-size: 11px;
         letter-spacing: 2px;
@@ -316,7 +316,7 @@
         margin-bottom: 8px;
       }
 
-      .field {
+      .field-input {
         height: 50px;
         background: #0b0b0d;
         border: 1.5px solid #26262b;
@@ -324,30 +324,30 @@
         color: #f2efe9;
       }
 
-      .field:focus {
+      .field-input:focus {
         background: #0b0b0d;
         border-color: #c9a45c;
         color: #f2efe9;
         box-shadow: 0 0 0 4px rgba(201, 164, 92, 0.15);
       }
 
-      .field::placeholder {
+      .field-input::placeholder {
         color: #55534f;
       }
 
-      .choice {
+      .car-choice {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
       }
 
-      .choice input,
-      .extra input {
+      .car-choice input,
+      .extra-option input {
         display: none;
       }
 
-      .choice span,
-      .extra span {
+      .car-choice span,
+      .extra-option span {
         display: block;
         padding: 12px 14px;
         border: 1.5px solid #26262b;
@@ -356,25 +356,25 @@
         transition: border-color 0.2s, background 0.2s;
       }
 
-      .choice span small,
-      .extra span small {
+      .car-choice span small,
+      .extra-option span small {
         display: block;
         color: #8d8a85;
       }
 
-      .choice span:hover,
-      .extra span:hover {
+      .car-choice span:hover,
+      .extra-option span:hover {
         border-color: #6b5a36;
       }
 
-      .choice input:checked + span,
-      .extra input:checked + span {
+      .car-choice input:checked + span,
+      .extra-option input:checked + span {
         border-color: #c9a45c;
         background: rgba(201, 164, 92, 0.08);
         color: #e0c080;
       }
 
-      .extras {
+      .extra-options {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
@@ -386,19 +386,19 @@
         font-weight: 500;
       }
 
-      .notice-ok {
+      .notice-success {
         background: rgba(111, 191, 139, 0.12);
         color: #8fd6a6;
         border: 1px solid rgba(111, 191, 139, 0.3);
       }
 
-      .notice-bad {
+      .notice-error {
         background: rgba(229, 72, 77, 0.12);
         color: #ff8f8f;
         border: 1px solid rgba(229, 72, 77, 0.3);
       }
 
-      .booking {
+      .booking-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -410,7 +410,7 @@
         transition: border-color 0.2s;
       }
 
-      .booking:hover {
+      .booking-row:hover {
         border-color: #3a3324;
       }
 
@@ -430,7 +430,7 @@
         margin-left: 6px;
       }
 
-      .btn-del {
+      .btn-delete {
         background: transparent;
         color: #ff8f8f;
         border: 1px solid #5a2a2a;
@@ -440,13 +440,13 @@
         transition: background 0.2s, color 0.2s;
       }
 
-      .btn-del:hover {
+      .btn-delete:hover {
         background: #e5484d;
         border-color: #e5484d;
         color: #ffffff;
       }
 
-      .empty {
+      .empty-state {
         border: 1.5px dashed #26262b;
         border-radius: 14px;
         padding: 40px 16px;
@@ -454,7 +454,7 @@
         color: #8d8a85;
       }
 
-      .seal {
+      .logo-badge {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -467,7 +467,7 @@
         margin-top: 80px;
       }
 
-      .seal-mark {
+      .logo-mark {
         width: 34px;
         height: 34px;
         border-radius: 50%;
@@ -482,7 +482,7 @@
         transition: transform 0.5s ease;
       }
 
-      .seal:hover .seal-mark {
+      .logo-badge:hover .logo-mark {
         transform: rotate(360deg);
       }
 
@@ -501,26 +501,26 @@
           font-size: 2.6rem;
         }
 
-        .stats {
+        .hero-stats {
           gap: 24px;
         }
 
         .fleet,
-        .choice,
-        .extras {
+        .car-choice,
+        .extra-options {
           grid-template-columns: 1fr;
         }
 
-        .nav-link-gold {
+        .menu-link {
           display: none;
         }
 
-        .booking {
+        .booking-row {
           flex-direction: column;
           align-items: flex-start;
         }
 
-        .booking-right {
+        .booking-actions {
           margin-top: 12px;
         }
       }
@@ -528,30 +528,30 @@
   </head>
   <body>
     <nav class="nav-bar">
-      <div class="container wrap d-flex justify-content-between align-items-center py-3">
+      <div class="container page-width d-flex justify-content-between align-items-center py-3">
         <a href="/" class="brand">
           <span class="brand-name">BRUCE</span>
           <span class="brand-sub">LUXURY RENT CAR</span>
         </a>
         <div>
-          <a href="#fleet" class="nav-link-gold">Avtopark</a>
-          <a href="#book" class="nav-link-gold">Band qilish</a>
-          <a href="#bookings" class="nav-link-gold">Buyurtmalar</a>
+          <a href="#fleet" class="menu-link">Avtopark</a>
+          <a href="#book" class="menu-link">Band qilish</a>
+          <a href="#bookings" class="menu-link">Buyurtmalar</a>
         </div>
       </div>
     </nav>
 
     <header class="hero">
-      <div class="container wrap">
-        <p class="eyebrow mb-3">PREMIUM &middot; 24/7 &middot; FULL INSURANCE</p>
+      <div class="container page-width">
+        <p class="section-label mb-3">PREMIUM &middot; 24/7 &middot; FULL INSURANCE</p>
         <h1 class="hero-title mb-4">Orzuingizdagi mashinani<br /><em>bugun</em> boshqaring.</h1>
-        <p class="muted mb-5" style="max-width: 520px">
+        <p class="text-soft mb-5" style="max-width: 520px">
           Bruce Luxury Rent Car: tanlangan premium avtomobillar, shaxsiy haydovchi va to`liq sug`urta bir joyda.
         </p>
-        <a href="#book" class="btn-gold mr-2">Band qilish</a>
-        <a href="#fleet" class="btn-ghost">Avtoparkni ko`rish</a>
+        <a href="#book" class="btn-main mr-2">Band qilish</a>
+        <a href="#fleet" class="btn-outline">Avtoparkni ko`rish</a>
 
-        <div class="stats">
+        <div class="hero-stats">
           <div><span class="stat-value"><%= fleet.length %></span><span class="stat-label">Avtomobil</span></div>
           <div><span class="stat-value"><%= bookings.length %></span><span class="stat-label">Buyurtma</span></div>
           <div><span class="stat-value">$<%= revenue %></span><span class="stat-label">Jami summa</span></div>
@@ -559,15 +559,15 @@
       </div>
     </header>
 
-    <main class="container wrap">
+    <main class="container page-width">
       <section id="fleet" class="section">
-        <p class="eyebrow mb-2">AVTOPARK</p>
+        <p class="section-label mb-2">AVTOPARK</p>
         <h2 class="section-title mb-5">Tanlangan avtomobillar</h2>
         <div class="fleet">
           <% fleet.forEach(function (car) { %>
           <article class="car-card">
-            <div class="car-visual" style="background: linear-gradient(135deg, <%= car.colorA %>, <%= car.colorB %>)">
-              <span class="car-class"><%= car.category %></span>
+            <div class="car-photo" style="background: linear-gradient(135deg, <%= car.colorA %>, <%= car.colorB %>)">
+              <span class="car-category"><%= car.category %></span>
               <img class="car-img" src="/images/<%= car.image %>" alt="<%= car.category %> illustration" />
               <span class="car-model"><%= car.model %></span>
             </div>
@@ -583,7 +583,7 @@
                 </div>
               </div>
               <div class="mt-3">
-                <a href="/?car=<%= car.id %>#book" class="car-pick">Shu mashinani tanlash &rarr;</a>
+                <a href="/?car=<%= car.id %>#book" class="car-select-link">Shu mashinani tanlash &rarr;</a>
               </div>
             </div>
           </article>
@@ -592,29 +592,29 @@
       </section>
 
       <section id="book" class="section">
-        <p class="eyebrow mb-2">BAND QILISH</p>
+        <p class="section-label mb-2">BAND QILISH</p>
         <h2 class="section-title mb-4">Ariza qoldiring</h2>
 
         <% if (message && !messageOk) { %>
-        <p class="notice notice-bad mb-4"><%= message %></p>
+        <p class="notice notice-error mb-4"><%= message %></p>
         <% } %>
 
-        <div class="panel p-4">
+        <div class="form-card p-4">
           <form action="/book" method="POST">
             <div class="form-row">
               <div class="form-group col-md-6">
-                <label class="label" for="fullName">Ism familiya</label>
-                <input id="fullName" name="fullName" class="form-control field" placeholder="Ismingiz" autocomplete="off" autofocus required />
+                <label class="field-label" for="fullName">Ism familiya</label>
+                <input id="fullName" name="fullName" class="form-control field-input" placeholder="Ismingiz" autocomplete="off" autofocus required />
               </div>
               <div class="form-group col-md-6">
-                <label class="label" for="phone">Telefon</label>
-                <input id="phone" name="phone" type="tel" class="form-control field" placeholder="010-1234-5678" autocomplete="off" required />
+                <label class="field-label" for="phone">Telefon</label>
+                <input id="phone" name="phone" type="tel" class="form-control field-input" placeholder="010-1234-5678" autocomplete="off" required />
               </div>
             </div>
 
             <div class="form-group">
-              <span class="label">Avtomobil</span>
-              <div class="choice">
+              <span class="field-label">Avtomobil</span>
+              <div class="car-choice">
                 <% fleet.forEach(function (car) { %>
                 <label class="mb-0">
                   <input type="radio" name="car" value="<%= car.id %>" <%= car.id === selectedCar ? "checked" : "" %> required />
@@ -626,23 +626,23 @@
 
             <div class="form-row">
               <div class="form-group col-md-6">
-                <label class="label" for="pickupDate">Olish sanasi</label>
-                <input id="pickupDate" name="pickupDate" type="date" class="form-control field" required />
+                <label class="field-label" for="pickupDate">Olish sanasi</label>
+                <input id="pickupDate" name="pickupDate" type="date" class="form-control field-input" required />
               </div>
               <div class="form-group col-md-6">
-                <label class="label" for="days">Necha kun</label>
-                <input id="days" name="days" type="number" min="1" max="30" value="1" class="form-control field" required />
+                <label class="field-label" for="days">Necha kun</label>
+                <input id="days" name="days" type="number" min="1" max="30" value="1" class="form-control field-input" required />
               </div>
             </div>
 
             <div class="form-group">
-              <span class="label">Qo`shimcha xizmatlar</span>
-              <div class="extras">
-                <label class="extra mb-0">
+              <span class="field-label">Qo`shimcha xizmatlar</span>
+              <div class="extra-options">
+                <label class="extra-option mb-0">
                   <input type="checkbox" name="driver" />
                   <span>Shaxsiy haydovchi<small>+$<%= extras.driver %> / kun</small></span>
                 </label>
-                <label class="extra mb-0">
+                <label class="extra-option mb-0">
                   <input type="checkbox" name="insurance" />
                   <span>To`liq sug`urta<small>+$<%= extras.insurance %> / kun</small></span>
                 </label>
@@ -650,8 +650,8 @@
             </div>
 
             <div class="d-flex mt-4">
-              <button type="submit" class="btn-gold border-0 mr-2 flex-fill">ARIZA YUBORISH</button>
-              <button type="reset" class="btn-ghost">Tozalash</button>
+              <button type="submit" class="btn-main border-0 mr-2 flex-fill">ARIZA YUBORISH</button>
+              <button type="reset" class="btn-outline">Tozalash</button>
             </div>
           </form>
         </div>
@@ -660,43 +660,43 @@
       <section id="bookings" class="section">
         <div class="d-flex justify-content-between align-items-end mb-4">
           <div>
-            <p class="eyebrow mb-2">BUYURTMALAR</p>
+            <p class="section-label mb-2">BUYURTMALAR</p>
             <h2 class="section-title mb-0">Faol buyurtmalar</h2>
           </div>
           <% if (isAdmin && bookings.length > 0) { %>
           <form action="/reset" method="POST" onsubmit="return confirm('Hamma buyurtmalar o`chirilsinmi?')">
-            <button type="submit" class="btn-del">Hammasini o`chirish</button>
+            <button type="submit" class="btn-delete">Hammasini o`chirish</button>
           </form>
           <% } %>
         </div>
 
         <% if (message && messageOk) { %>
-        <p class="notice notice-ok mb-4"><%= message %></p>
+        <p class="notice notice-success mb-4"><%= message %></p>
         <% } %>
 
         <% if (bookings.length === 0) { %>
-        <div class="empty">Hozircha buyurtma yo`q. Birinchi arizani yuqorida qoldiring.</div>
+        <div class="empty-state">Hozircha buyurtma yo`q. Birinchi arizani yuqorida qoldiring.</div>
         <% } else { %>
         <% bookings.forEach(function (b) { %>
-        <div class="booking">
+        <div class="booking-row">
           <div>
             <div>
               <strong><%= b.fullName %></strong>
-              <span class="muted small ml-2"><%= b.phone %></span>
+              <span class="text-soft small ml-2"><%= b.phone %></span>
             </div>
             <div class="small mt-1">
-              <span class="gold"><%= b.carName %></span>
-              <span class="muted"> &middot; <%= b.pickupDate %> &middot; <%= b.days %> kun</span>
+              <span class="text-gold"><%= b.carName %></span>
+              <span class="text-soft"> &middot; <%= b.pickupDate %> &middot; <%= b.days %> kun</span>
               <% if (b.driver) { %><span class="tag">Haydovchi</span><% } %>
               <% if (b.insurance) { %><span class="tag">Sug`urta</span><% } %>
             </div>
           </div>
-          <div class="d-flex align-items-center booking-right">
+          <div class="d-flex align-items-center booking-actions">
             <span class="booking-total mr-3">$<%= b.total %></span>
             <% if (isAdmin) { %>
             <form action="/delete" method="POST" class="mb-0">
               <input type="hidden" name="id" value="<%= b._id %>" />
-              <button type="submit" class="btn-del">O`chirish</button>
+              <button type="submit" class="btn-delete">O`chirish</button>
             </form>
             <% } %>
           </div>
@@ -706,8 +706,8 @@
       </section>
     </main>
 
-    <footer class="seal">
-      <span class="seal-mark">KS</span>
+    <footer class="logo-badge">
+      <span class="logo-mark">KS</span>
       <span>BRUCE LUXURY RENT CAR &middot; KHOSHIMOV SHUKHRATBEK &middot; 2026</span>
     </footer>
   </body>
