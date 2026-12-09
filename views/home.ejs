@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= lang %>">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -46,7 +46,7 @@
       }
 
       .serif {
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
       }
 
       .nav-bar {
@@ -65,7 +65,7 @@
       }
 
       .brand-name {
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-size: 22px;
         font-weight: 700;
         letter-spacing: 3px;
@@ -89,6 +89,30 @@
         color: #c9a45c;
       }
 
+      .language-switch {
+        display: flex;
+        margin-left: 24px;
+        border: 1px solid rgba(201, 164, 92, 0.35);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .language-switch a {
+        padding: 4px 10px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: #b9b5ae;
+      }
+
+      .language-switch a:hover {
+        color: #c9a45c;
+      }
+
+      .language-switch a.active {
+        background: #c9a45c;
+        color: #0b0b0d;
+      }
+
       .hero {
         padding: 110px 0 90px;
         background:
@@ -105,7 +129,7 @@
       }
 
       .hero-title {
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-size: 4rem;
         font-weight: 700;
         line-height: 1.1;
@@ -162,7 +186,7 @@
 
       .stat-value {
         display: block;
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-size: 2.2rem;
         color: #c9a45c;
       }
@@ -179,7 +203,7 @@
       }
 
       .section-title {
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-size: 2.6rem;
         font-weight: 700;
       }
@@ -251,7 +275,7 @@
       .car-model {
         position: relative;
         z-index: 1;
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-size: 1.7rem;
         font-weight: 700;
         color: rgba(255, 255, 255, 0.92);
@@ -281,7 +305,7 @@
       }
 
       .car-price {
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-size: 1.6rem;
         color: #c9a45c;
       }
@@ -415,7 +439,7 @@
       }
 
       .booking-total {
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-size: 1.5rem;
         color: #c9a45c;
       }
@@ -476,7 +500,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: "Playfair Display", serif;
+        font-family: "Playfair Display", "Noto Serif KR", serif;
         font-weight: 700;
         font-size: 12px;
         transition: transform 0.5s ease;
@@ -533,41 +557,46 @@
           <span class="brand-name">BRUCE</span>
           <span class="brand-sub">LUXURY RENT CAR</span>
         </a>
-        <div>
-          <a href="#fleet" class="menu-link">Avtopark</a>
-          <a href="#book" class="menu-link">Band qilish</a>
-          <a href="#bookings" class="menu-link">Buyurtmalar</a>
+        <div class="d-flex align-items-center">
+          <a href="#fleet" class="menu-link"><%= t.nav.fleet %></a>
+          <a href="#book" class="menu-link"><%= t.nav.book %></a>
+          <a href="#bookings" class="menu-link"><%= t.nav.bookings %></a>
+          <div class="language-switch">
+            <% Object.keys(locales).forEach(function (code) { %>
+            <a href="?lang=<%= code %>" class="<%= code === lang ? "active" : "" %>" title="<%= locales[code].name %>"><%= locales[code].short %></a>
+            <% }) %>
+          </div>
         </div>
       </div>
     </nav>
 
     <header class="hero">
       <div class="container page-width">
-        <p class="section-label mb-3">PREMIUM &middot; 24/7 &middot; FULL INSURANCE</p>
-        <h1 class="hero-title mb-4">Orzuingizdagi mashinani<br /><em>bugun</em> boshqaring.</h1>
+        <p class="section-label mb-3"><%= t.hero.label %></p>
+        <h1 class="hero-title mb-4"><%- t.hero.title %></h1>
         <p class="text-soft mb-5" style="max-width: 520px">
-          Bruce Luxury Rent Car: tanlangan premium avtomobillar, shaxsiy haydovchi va to`liq sug`urta bir joyda.
+          <%= t.hero.text %>
         </p>
-        <a href="#book" class="btn-main mr-2">Band qilish</a>
-        <a href="#fleet" class="btn-outline">Avtoparkni ko`rish</a>
+        <a href="#book" class="btn-main mr-2"><%= t.hero.bookButton %></a>
+        <a href="#fleet" class="btn-outline"><%= t.hero.fleetButton %></a>
 
         <div class="hero-stats">
-          <div><span class="stat-value"><%= fleet.length %></span><span class="stat-label">Avtomobil</span></div>
-          <div><span class="stat-value"><%= bookings.length %></span><span class="stat-label">Buyurtma</span></div>
-          <div><span class="stat-value">$<%= revenue %></span><span class="stat-label">Jami summa</span></div>
+          <div><span class="stat-value"><%= fleet.length %></span><span class="stat-label"><%= t.stats.cars %></span></div>
+          <div><span class="stat-value"><%= bookings.length %></span><span class="stat-label"><%= t.stats.bookings %></span></div>
+          <div><span class="stat-value">$<%= revenue %></span><span class="stat-label"><%= t.stats.total %></span></div>
         </div>
       </div>
     </header>
 
     <main class="container page-width">
       <section id="fleet" class="section">
-        <p class="section-label mb-2">AVTOPARK</p>
-        <h2 class="section-title mb-5">Tanlangan avtomobillar</h2>
+        <p class="section-label mb-2"><%= t.fleet.label %></p>
+        <h2 class="section-title mb-5"><%= t.fleet.title %></h2>
         <div class="fleet">
           <% fleet.forEach(function (car) { %>
           <article class="car-card">
             <div class="car-photo" style="background: linear-gradient(135deg, <%= car.colorA %>, <%= car.colorB %>)">
-              <span class="car-category"><%= car.category %></span>
+              <span class="car-category"><%= t.categories[car.category] %></span>
               <img class="car-img" src="/images/<%= car.image %>" alt="<%= car.category %> illustration" />
               <span class="car-model"><%= car.model %></span>
             </div>
@@ -575,15 +604,15 @@
               <div class="d-flex justify-content-between align-items-end">
                 <div>
                   <div class="font-weight-bold"><%= car.brand %></div>
-                  <div class="car-meta"><%= car.seats %> o`rin &middot; <%= car.engine %></div>
+                  <div class="car-meta"><%= fill(t.fleet.seats, car.seats) %> &middot; <%= t.engines[car.engine] || car.engine %></div>
                 </div>
                 <div class="text-right">
                   <span class="car-price">$<%= car.price %></span>
-                  <div class="car-meta">/ kun</div>
+                  <div class="car-meta"><%= t.fleet.perDay %></div>
                 </div>
               </div>
               <div class="mt-3">
-                <a href="/?car=<%= car.id %>#book" class="car-select-link">Shu mashinani tanlash &rarr;</a>
+                <a href="/?car=<%= car.id %>#book" class="car-select-link"><%= t.fleet.select %> &rarr;</a>
               </div>
             </div>
           </article>
@@ -592,8 +621,8 @@
       </section>
 
       <section id="book" class="section">
-        <p class="section-label mb-2">BAND QILISH</p>
-        <h2 class="section-title mb-4">Ariza qoldiring</h2>
+        <p class="section-label mb-2"><%= t.form.label %></p>
+        <h2 class="section-title mb-4"><%= t.form.title %></h2>
 
         <% if (message && !messageOk) { %>
         <p class="notice notice-error mb-4"><%= message %></p>
@@ -603,22 +632,22 @@
           <form action="/book" method="POST">
             <div class="form-row">
               <div class="form-group col-md-6">
-                <label class="field-label" for="fullName">Ism familiya</label>
-                <input id="fullName" name="fullName" class="form-control field-input" placeholder="Ismingiz" autocomplete="off" autofocus required />
+                <label class="field-label" for="fullName"><%= t.form.fullName %></label>
+                <input id="fullName" name="fullName" class="form-control field-input" placeholder="<%= t.form.namePlaceholder %>" autocomplete="off" autofocus required />
               </div>
               <div class="form-group col-md-6">
-                <label class="field-label" for="phone">Telefon</label>
+                <label class="field-label" for="phone"><%= t.form.phone %></label>
                 <input id="phone" name="phone" type="tel" class="form-control field-input" placeholder="010-1234-5678" autocomplete="off" required />
               </div>
             </div>
 
             <div class="form-group">
-              <span class="field-label">Avtomobil</span>
+              <span class="field-label"><%= t.form.car %></span>
               <div class="car-choice">
                 <% fleet.forEach(function (car) { %>
                 <label class="mb-0">
                   <input type="radio" name="car" value="<%= car.id %>" <%= car.id === selectedCar ? "checked" : "" %> required />
-                  <span><%= car.brand %> <%= car.model %><small>$<%= car.price %> / kun</small></span>
+                  <span><%= car.brand %> <%= car.model %><small>$<%= car.price %> <%= t.fleet.perDay %></small></span>
                 </label>
                 <% }) %>
               </div>
@@ -626,32 +655,32 @@
 
             <div class="form-row">
               <div class="form-group col-md-6">
-                <label class="field-label" for="pickupDate">Olish sanasi</label>
+                <label class="field-label" for="pickupDate"><%= t.form.pickupDate %></label>
                 <input id="pickupDate" name="pickupDate" type="date" class="form-control field-input" required />
               </div>
               <div class="form-group col-md-6">
-                <label class="field-label" for="days">Necha kun</label>
+                <label class="field-label" for="days"><%= t.form.days %></label>
                 <input id="days" name="days" type="number" min="1" max="30" value="1" class="form-control field-input" required />
               </div>
             </div>
 
             <div class="form-group">
-              <span class="field-label">Qo`shimcha xizmatlar</span>
+              <span class="field-label"><%= t.form.extras %></span>
               <div class="extra-options">
                 <label class="extra-option mb-0">
                   <input type="checkbox" name="driver" />
-                  <span>Shaxsiy haydovchi<small>+$<%= extras.driver %> / kun</small></span>
+                  <span><%= t.form.driver %><small>+$<%= extras.driver %> <%= t.fleet.perDay %></small></span>
                 </label>
                 <label class="extra-option mb-0">
                   <input type="checkbox" name="insurance" />
-                  <span>To`liq sug`urta<small>+$<%= extras.insurance %> / kun</small></span>
+                  <span><%= t.form.insurance %><small>+$<%= extras.insurance %> <%= t.fleet.perDay %></small></span>
                 </label>
               </div>
             </div>
 
             <div class="d-flex mt-4">
-              <button type="submit" class="btn-main border-0 mr-2 flex-fill">ARIZA YUBORISH</button>
-              <button type="reset" class="btn-outline">Tozalash</button>
+              <button type="submit" class="btn-main border-0 mr-2 flex-fill"><%= t.form.submit %></button>
+              <button type="reset" class="btn-outline"><%= t.form.clear %></button>
             </div>
           </form>
         </div>
@@ -660,12 +689,12 @@
       <section id="bookings" class="section">
         <div class="d-flex justify-content-between align-items-end mb-4">
           <div>
-            <p class="section-label mb-2">BUYURTMALAR</p>
-            <h2 class="section-title mb-0">Faol buyurtmalar</h2>
+            <p class="section-label mb-2"><%= t.list.label %></p>
+            <h2 class="section-title mb-0"><%= t.list.title %></h2>
           </div>
           <% if (isAdmin && bookings.length > 0) { %>
-          <form action="/reset" method="POST" onsubmit="return confirm('Hamma buyurtmalar o`chirilsinmi?')">
-            <button type="submit" class="btn-delete">Hammasini o`chirish</button>
+          <form action="/reset" method="POST" data-confirm="<%= t.list.confirmDeleteAll %>" onsubmit="return confirm(this.dataset.confirm)">
+            <button type="submit" class="btn-delete"><%= t.list.deleteAll %></button>
           </form>
           <% } %>
         </div>
@@ -675,7 +704,7 @@
         <% } %>
 
         <% if (bookings.length === 0) { %>
-        <div class="empty-state">Hozircha buyurtma yo`q. Birinchi arizani yuqorida qoldiring.</div>
+        <div class="empty-state"><%= t.list.empty %></div>
         <% } else { %>
         <% bookings.forEach(function (b) { %>
         <div class="booking-row">
@@ -686,9 +715,9 @@
             </div>
             <div class="small mt-1">
               <span class="text-gold"><%= b.carName %></span>
-              <span class="text-soft"> &middot; <%= b.pickupDate %> &middot; <%= b.days %> kun</span>
-              <% if (b.driver) { %><span class="tag">Haydovchi</span><% } %>
-              <% if (b.insurance) { %><span class="tag">Sug`urta</span><% } %>
+              <span class="text-soft"> &middot; <%= b.pickupDate %> &middot; <%= fill(t.list.days, b.days) %></span>
+              <% if (b.driver) { %><span class="tag"><%= t.list.driver %></span><% } %>
+              <% if (b.insurance) { %><span class="tag"><%= t.list.insurance %></span><% } %>
             </div>
           </div>
           <div class="d-flex align-items-center booking-actions">
@@ -696,7 +725,7 @@
             <% if (isAdmin) { %>
             <form action="/delete" method="POST" class="mb-0">
               <input type="hidden" name="id" value="<%= b._id %>" />
-              <button type="submit" class="btn-delete">O`chirish</button>
+              <button type="submit" class="btn-delete"><%= t.list.delete %></button>
             </form>
             <% } %>
           </div>

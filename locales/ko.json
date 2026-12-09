@@ -1,0 +1,70 @@
+{
+  "name": "한국어",
+  "short": "KO",
+  "nav": {
+    "fleet": "차량",
+    "book": "예약하기",
+    "bookings": "예약 목록"
+  },
+  "hero": {
+    "label": "프리미엄 · 24/7 · 완전 보험",
+    "title": "꿈꾸던 차를<br /><em>오늘</em> 운전하세요.",
+    "text": "Bruce Luxury Rent Car: 엄선된 프리미엄 차량, 전담 기사, 완전 보험을 한곳에서.",
+    "bookButton": "예약하기",
+    "fleetButton": "차량 보기"
+  },
+  "stats": {
+    "cars": "차량",
+    "bookings": "예약",
+    "total": "총 금액"
+  },
+  "fleet": {
+    "label": "차량",
+    "title": "엄선된 차량",
+    "seats": "{n}인승",
+    "perDay": "/ 일",
+    "select": "이 차량 선택"
+  },
+  "categories": {
+    "Sedan": "세단",
+    "SUV": "SUV",
+    "Sport": "스포츠",
+    "Electric": "전기차"
+  },
+  "engines": {
+    "Electric": "전기"
+  },
+  "form": {
+    "label": "예약",
+    "title": "예약 신청",
+    "fullName": "이름",
+    "namePlaceholder": "이름을 입력하세요",
+    "phone": "전화번호",
+    "car": "차량",
+    "pickupDate": "픽업 날짜",
+    "days": "대여 일수",
+    "extras": "추가 서비스",
+    "driver": "전담 기사",
+    "insurance": "완전 보험",
+    "submit": "신청하기",
+    "clear": "초기화"
+  },
+  "list": {
+    "label": "예약 목록",
+    "title": "진행 중인 예약",
+    "deleteAll": "전체 삭제",
+    "confirmDeleteAll": "모든 예약을 삭제할까요?",
+    "empty": "아직 예약이 없습니다. 위에서 첫 예약을 신청해 보세요.",
+    "days": "{n}일",
+    "driver": "기사",
+    "insurance": "보험",
+    "delete": "삭제"
+  },
+  "messages": {
+    "booked": "신청이 접수되었습니다! 곧 연락드리겠습니다.",
+    "deleted": "예약이 삭제되었습니다.",
+    "reset": "모든 예약이 삭제되었습니다.",
+    "invalid": "모든 항목을 정확히 입력해 주세요.",
+    "dberror": "데이터베이스 오류가 발생했습니다. 다시 시도해 주세요."
+  }
+}

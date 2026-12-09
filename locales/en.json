@@ -1,0 +1,70 @@
+{
+  "name": "English",
+  "short": "EN",
+  "nav": {
+    "fleet": "Fleet",
+    "book": "Book",
+    "bookings": "Bookings"
+  },
+  "hero": {
+    "label": "PREMIUM · 24/7 · FULL INSURANCE",
+    "title": "Drive the car of your dreams<br /><em>today</em>.",
+    "text": "Bruce Luxury Rent Car: hand-picked premium cars, a personal driver and full insurance in one place.",
+    "bookButton": "Book now",
+    "fleetButton": "View the fleet"
+  },
+  "stats": {
+    "cars": "Cars",
+    "bookings": "Bookings",
+    "total": "Total"
+  },
+  "fleet": {
+    "label": "FLEET",
+    "title": "Selected cars",
+    "seats": "{n} seats",
+    "perDay": "/ day",
+    "select": "Choose this car"
+  },
+  "categories": {
+    "Sedan": "Sedan",
+    "SUV": "SUV",
+    "Sport": "Sport",
+    "Electric": "Electric"
+  },
+  "engines": {
+    "Electric": "Electric"
+  },
+  "form": {
+    "label": "BOOKING",
+    "title": "Leave a request",
+    "fullName": "Full name",
+    "namePlaceholder": "Your name",
+    "phone": "Phone",
+    "car": "Car",
+    "pickupDate": "Pickup date",
+    "days": "Number of days",
+    "extras": "Extra services",
+    "driver": "Personal driver",
+    "insurance": "Full insurance",
+    "submit": "SEND REQUEST",
+    "clear": "Clear"
+  },
+  "list": {
+    "label": "BOOKINGS",
+    "title": "Active bookings",
+    "deleteAll": "Delete all",
+    "confirmDeleteAll": "Delete all bookings?",
+    "empty": "No bookings yet. Leave the first request above.",
+    "days": "{n} days",
+    "driver": "Driver",
+    "insurance": "Insurance",
+    "delete": "Delete"
+  },
+  "messages": {
+    "booked": "Request received! We will contact you soon.",
+    "deleted": "Booking deleted.",
+    "reset": "All bookings deleted.",
+    "invalid": "Please fill in all fields correctly.",
+    "dberror": "Database error. Please try again."
+  }
+}

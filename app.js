@@ -2,7 +2,17 @@ console.log("Bruce Drive: app starting");
 const express = require("express");
 const mongodb = require("mongodb");
 const { fleet, extras } = require("./data/fleet");
+const crypto = require("crypto");
 const app = express();
+
+// Languages: one file per language in /locales
+const locales = {
+  en: require("./locales/en.json"),
+  uz: require("./locales/uz.json"),
+  ko: require("./locales/ko.json"),
+  ru: require("./locales/ru.json"),
+};
+const languageCodes = Object.keys(locales);
 
 // MongoDB: database "RentCar", collection "bookings"
 const db = require("./server").db();
@@ -19,21 +29,67 @@ function maskPhone(phone) {
   return phone.slice(-4).padStart(phone.length, "*"); // "010-1234-8698" -> "*********8698"
 }
 
-const messages = {
-  booked: {
-    text: "Ariza qabul qilindi! Tez orada siz bilan bog`lanamiz.",
-    ok: true,
-  },
-  deleted: { text: "Buyurtma o`chirildi.", ok: true },
-  reset: { text: "Hamma buyurtmalar o`chirildi.", ok: true },
-  invalid: { text: "Ma`lumotlarni to`liq va to`g`ri kiriting.", ok: false },
-  dberror: { text: "Bazada xatolik bo`ldi. Qayta urinib ko`ring.", ok: false },
+// Message keys used in "?msg=", the text itself lives in /locales
+const messageTypes = {
+  booked: true,
+  deleted: true,
+  reset: true,
+  invalid: false,
+  dberror: false,
 };
+
+// Admin check (temporary, until the session login is added)
+// The browser asks for a username and password, both come from .env
+function sameText(a, b) {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+function requireAdmin(req, res, next) {
+  const user = process.env.ADMIN_USER || "admin";
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) {
+    return res.status(403).send("Admin is turned off: set ADMIN_PASSWORD in .env");
+  }
+
+  const header = req.headers.authorization || "";
+  const encoded = header.startsWith("Basic ") ? header.slice(6) : "";
+  const [givenUser, ...rest] = Buffer.from(encoded, "base64").toString().split(":");
+  const givenPassword = rest.join(":");
+
+  if (sameText(givenUser, user) && sameText(givenPassword, password)) {
+    return next();
+  }
+  res.set("WWW-Authenticate", 'Basic realm="Bruce Drive admin"');
+  res.status(401).send("Admin login required");
+}
+
+// Language: "?lang=ko" wins, then the saved cookie, then the browser language
+function chooseLanguage(req, res, next) {
+  const cookie = (req.headers.cookie || "").match(/(?:^|;\s*)lang=(\w+)/);
+  let lang = req.query.lang;
+
+  if (languageCodes.includes(lang)) {
+    res.cookie("lang", lang, { maxAge: 365 * 24 * 60 * 60 * 1000, sameSite: "lax" });
+  } else if (cookie && languageCodes.includes(cookie[1])) {
+    lang = cookie[1];
+  } else {
+    lang = req.acceptsLanguages(...languageCodes) || "en";
+  }
+
+  res.locals.lang = lang;
+  res.locals.t = locales[lang];
+  res.locals.locales = locales;
+  res.locals.fill = (text, n) => text.replace("{n}", n); // "{n} days" -> "3 days"
+  next();
+}
 
 // 1: Entry code
 app.use(express.static("public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(chooseLanguage);
 
 // 2: Session code
 
@@ -54,7 +110,8 @@ function renderHome(req, res, isAdmin) {
         return res.end("something went wrong");
       }
 
-      const msg = messages[req.query.msg];
+      const msgKey = req.query.msg;
+      const hasMessage = Object.hasOwn(messageTypes, msgKey || "");
       const revenue = data.reduce((sum, b) => sum + b.total, 0);
 
       const shownBookings = isAdmin
@@ -72,14 +129,14 @@ function renderHome(req, res, isAdmin) {
         bookings: shownBookings,
         revenue: revenue,
         selectedCar: req.query.car || "",
-        message: msg ? msg.text : "",
-        messageOk: msg ? msg.ok : true,
+        message: hasMessage ? res.locals.t.messages[msgKey] : "",
+        messageOk: hasMessage ? messageTypes[msgKey] : true,
       });
     });
 }
 
 app.get("/", (req, res) => renderHome(req, res, false));
-app.get("/admin", (req, res) => renderHome(req, res, true));
+app.get("/admin", requireAdmin, (req, res) => renderHome(req, res, true));
 
 // CREATE: save a new booking
 app.post("/book", (req, res) => {
@@ -130,7 +187,7 @@ app.post("/book", (req, res) => {
 });
 
 // DELETE one booking by _id
-app.post("/delete", (req, res) => {
+app.post("/delete", requireAdmin, (req, res) => {
   let id;
   try {
     id = new mongodb.ObjectId(req.body.id); // string -> ObjectId
@@ -148,7 +205,7 @@ app.post("/delete", (req, res) => {
 });
 
 // DELETE all bookings
-app.post("/reset", (req, res) => {
+app.post("/reset", requireAdmin, (req, res) => {
   bookings.deleteMany({}, (err, data) => {
     if (err) {
       console.log(err);

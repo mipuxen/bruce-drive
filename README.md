@@ -13,11 +13,13 @@
 ## Features
 
 - **Fleet:** 6 luxury cars (Mercedes S-Class, BMW 7 Series, Range Rover, Porsche 911, Tesla Model S, G 63) with photos, class, seats, engine and price per day
-- **Quick select:** "Shu mashinani tanlash" opens the form with that car already selected (`req.query`)
+- **Quick select:** "Choose this car" opens the form with that car already selected (`req.query`)
 - **Booking form:** name, phone, car, pickup date, number of days, plus extras (driver +$50/day, insurance +$20/day)
 - **Server-side price:** total = (car price + extras) × days
 - **Bookings list:** saved in MongoDB, newest first; delete one booking or clear all
 - **Privacy:** customer names and phone numbers are masked on the public page
+- **Admin login:** `/admin`, `/delete` and `/reset` ask for a username and password from `.env` (HTTP Basic Auth, until the session login is added)
+- **4 languages:** English, O‘zbekcha, 한국어, Русский; picked with `?lang=`, remembered in a cookie, otherwise taken from the browser language
 - **Messages:** success and error messages after every action
 
 ## Tech stack
@@ -36,7 +38,7 @@
 git clone https://github.com/mipuxen/bruce-drive.git
 cd bruce-drive
 npm install
-cp .env.example .env   # then put your own MongoDB connection string in .env
+cp .env.example .env   # then put your MongoDB connection string and an admin password in .env
 npm run dev
 ```
 
@@ -47,10 +49,10 @@ Open [http://localhost:3000](http://localhost:3000).
 | Route | Method | What it does |
 | --- | --- | --- |
 | `/` | GET | Reads bookings from MongoDB and renders the page; `?car=` preselects a car, `?msg=` shows a message |
-| `/admin` | GET | Same page with full names, phones and delete buttons |
+| `/admin` | GET | Admin login, then the same page with full names, phones and delete buttons |
 | `/book` | POST | Validates the form, calculates the total, saves the booking with `insertOne` |
-| `/delete` | POST | Deletes one booking by `_id` with `deleteOne` |
-| `/reset` | POST | Deletes all bookings with `deleteMany` |
+| `/delete` | POST | Admin only: deletes one booking by `_id` with `deleteOne` |
+| `/reset` | POST | Admin only: deletes all bookings with `deleteMany` |
 
 Every POST ends with `res.redirect("/?msg=...")`, so the page reloads with fresh data.
 Bookings are stored in the `bookings` collection of the `RentCar` database, so they survive a server restart.
@@ -61,14 +63,14 @@ Bookings are stored in the `bookings` collection of the `RentCar` database, so t
 bruce-drive/
 ├── data/
 │   └── fleet.js        # car list, shared with module.exports
+├── locales/            # page text: en.json, uz.json, ko.json, ru.json
 ├── public/             # files the browser downloads directly
-│   ├── images/         # car photos
-│   └── style.css
+│   └── images/         # car photos
 ├── views/
 │   └── home.ejs        # page template rendered by the server
 ├── app.js              # Express: entry, views and routing code
 ├── server.js           # connects to MongoDB, then starts the server
-├── .env.example        # template for the secret MONGO_URL
+├── .env.example        # template for MONGO_URL and the admin login
 └── package.json
 ```
 

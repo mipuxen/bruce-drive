@@ -1,0 +1,70 @@
+{
+  "name": "O‘zbekcha",
+  "short": "UZ",
+  "nav": {
+    "fleet": "Avtopark",
+    "book": "Band qilish",
+    "bookings": "Buyurtmalar"
+  },
+  "hero": {
+    "label": "PREMIUM · 24/7 · TO‘LIQ SUG‘URTA",
+    "title": "Orzuingizdagi mashinani<br /><em>bugun</em> boshqaring.",
+    "text": "Bruce Luxury Rent Car: tanlangan premium avtomobillar, shaxsiy haydovchi va to‘liq sug‘urta bir joyda.",
+    "bookButton": "Band qilish",
+    "fleetButton": "Avtoparkni ko‘rish"
+  },
+  "stats": {
+    "cars": "Avtomobil",
+    "bookings": "Buyurtma",
+    "total": "Jami summa"
+  },
+  "fleet": {
+    "label": "AVTOPARK",
+    "title": "Tanlangan avtomobillar",
+    "seats": "{n} o‘rin",
+    "perDay": "/ kun",
+    "select": "Shu mashinani tanlash"
+  },
+  "categories": {
+    "Sedan": "Sedan",
+    "SUV": "SUV",
+    "Sport": "Sport",
+    "Electric": "Elektr"
+  },
+  "engines": {
+    "Electric": "Elektr"
+  },
+  "form": {
+    "label": "BAND QILISH",
+    "title": "Ariza qoldiring",
+    "fullName": "Ism familiya",
+    "namePlaceholder": "Ismingiz",
+    "phone": "Telefon",
+    "car": "Avtomobil",
+    "pickupDate": "Olish sanasi",
+    "days": "Necha kun",
+    "extras": "Qo‘shimcha xizmatlar",
+    "driver": "Shaxsiy haydovchi",
+    "insurance": "To‘liq sug‘urta",
+    "submit": "ARIZA YUBORISH",
+    "clear": "Tozalash"
+  },
+  "list": {
+    "label": "BUYURTMALAR",
+    "title": "Faol buyurtmalar",
+    "deleteAll": "Hammasini o‘chirish",
+    "confirmDeleteAll": "Hamma buyurtmalar o‘chirilsinmi?",
+    "empty": "Hozircha buyurtma yo‘q. Birinchi arizani yuqorida qoldiring.",
+    "days": "{n} kun",
+    "driver": "Haydovchi",
+    "insurance": "Sug‘urta",
+    "delete": "O‘chirish"
+  },
+  "messages": {
+    "booked": "Ariza qabul qilindi! Tez orada siz bilan bog‘lanamiz.",
+    "deleted": "Buyurtma o‘chirildi.",
+    "reset": "Hamma buyurtmalar o‘chirildi.",
+    "invalid": "Ma’lumotlarni to‘liq va to‘g‘ri kiriting.",
+    "dberror": "Bazada xatolik bo‘ldi. Qayta urinib ko‘ring."
+  }
+}
